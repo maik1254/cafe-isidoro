@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Café Isidoro - Registro de Ventas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="login-container">
+    <h2>Iniciar Sesión</h2>
+    <input type="text" id="username" placeholder="Usuario" />
+    <input type="password" id="password" placeholder="Contraseña" />
+    <button onclick="login()">Entrar</button>
+    <p id="login-error"></p>
+  </div>
+
+  <div id="app" style="display:none;">
+    <h1>Café Isidoro</h1>
+    <div id="info-usuario"></div>
+    <div class="formulario">
+      <input type="text" id="inputUser" placeholder="Usuario" />
+      <input type="text" id="inputProducto" placeholder="Producto" />
+      <input type="number" id="inputPrecioUnit" placeholder="Precio Unitario" />
+      <input type="number" id="inputTotal" placeholder="Precio Total" />
+      <button onclick="registrarVenta()">Registrar Venta</button>
+      <button id="guardar-dia" onclick="guardarDia()" style="display:none;">Guardar Día</button>
+      <button id="borrar-historial" onclick="borrarHistorial()" style="display:none;">Borrar Historial</button>
+    </div>
+
+    <table id="tablaVentas">
+      <thead>
+        <tr>
+          <th>Usuario</th>
+          <th>Producto</th>
+          <th>Precio Unitario</th>
+          <th>Precio Total</th>
+          <th>Fecha</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <button onclick="exportarExcel()">Exportar a Excel</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
