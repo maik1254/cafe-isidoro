@@ -1,49 +1,153 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Café Isidoro - Registro de Ventas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planificador de Feria de Historia</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div id="login-container">
-    <h2>Iniciar Sesión</h2>
-    <input type="text" id="username" placeholder="Usuario" />
-    <input type="password" id="password" placeholder="Contraseña" />
-    <button onclick="login()">Entrar</button>
-    <p id="login-error"></p>
-  </div>
+  <header class="hero">
+    <h1>📚 Planificador de Feria de Historia</h1>
+    <p>Organiza productos, ventas, gastos, tareas y cronograma en un solo lugar.</p>
+  </header>
 
-  <div id="app" style="display:none;">
-    <h1>Café Isidoro</h1>
-    <div id="info-usuario"></div>
-    <div class="formulario">
-      <input type="text" id="inputUser" placeholder="Usuario" />
-      <input type="text" id="inputProducto" placeholder="Producto" />
-      <input type="number" id="inputPrecioUnit" placeholder="Precio Unitario" />
-      <input type="number" id="inputTotal" placeholder="Precio Total" />
-      <button onclick="registrarVenta()">Registrar Venta</button>
-      <button id="guardar-dia" onclick="guardarDia()" style="display:none;">Guardar Día</button>
-      <button id="borrar-historial" onclick="borrarHistorial()" style="display:none;">Borrar Historial</button>
-    </div>
+  <main class="container">
+    <section class="card stats" aria-label="Resumen general">
+      <h2>Resumen rápido</h2>
+      <div class="grid-4">
+        <article>
+          <h3>Ingresos</h3>
+          <p id="ingresos">$0.00</p>
+        </article>
+        <article>
+          <h3>Gastos</h3>
+          <p id="gastos">$0.00</p>
+        </article>
+        <article>
+          <h3>Ganancia</h3>
+          <p id="ganancia">$0.00</p>
+        </article>
+        <article>
+          <h3>Inventario total</h3>
+          <p id="inventario-total">0</p>
+        </article>
+      </div>
+    </section>
 
-    <table id="tablaVentas">
-      <thead>
-        <tr>
-          <th>Usuario</th>
-          <th>Producto</th>
-          <th>Precio Unitario</th>
-          <th>Precio Total</th>
-          <th>Fecha</th>
-        </tr>
-      </thead>
-      <tbody></tbody>
-    </table>
+    <section class="card" aria-label="Configuración del evento">
+      <h2>Datos del evento</h2>
+      <form id="form-evento" class="grid-2">
+        <label>Nombre del proyecto
+          <input type="text" id="evento-nombre" placeholder="Ej. La vida en el Antiguo Egipto" />
+        </label>
+        <label>Fecha de la feria
+          <input type="date" id="evento-fecha" />
+        </label>
+        <label class="full">Objetivo de recaudación
+          <input type="number" min="0" step="0.01" id="evento-meta" placeholder="500" />
+        </label>
+        <button type="submit" class="full">Guardar datos del evento</button>
+      </form>
+      <p id="evento-resumen" class="muted"></p>
+    </section>
 
-    <button onclick="exportarExcel()">Exportar a Excel</button>
-  </div>
+    <section class="card" aria-label="Inventario">
+      <h2>Inventario de productos</h2>
+      <form id="form-inventario" class="grid-4">
+        <input type="text" id="inv-nombre" placeholder="Producto (Ej. marcador histórico)" required />
+        <input type="number" id="inv-cantidad" min="1" step="1" placeholder="Cantidad" required />
+        <input type="number" id="inv-costo" min="0" step="0.01" placeholder="Costo unitario" required />
+        <input type="number" id="inv-precio" min="0" step="0.01" placeholder="Precio de venta" required />
+        <button type="submit" class="full">Agregar producto</button>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Cantidad</th>
+              <th>Costo unit.</th>
+              <th>Precio venta</th>
+              <th>Valor inventario</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-inventario"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Registro de ventas">
+      <h2>Registro de ventas</h2>
+      <form id="form-venta" class="grid-4">
+        <select id="venta-producto" required>
+          <option value="">Selecciona producto</option>
+        </select>
+        <input type="number" id="venta-cantidad" min="1" step="1" placeholder="Cantidad vendida" required />
+        <input type="text" id="venta-cliente" placeholder="Cliente (opcional)" />
+        <input type="text" id="venta-nota" placeholder="Nota" />
+        <button type="submit" class="full">Registrar venta</button>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Producto</th>
+              <th>Cantidad</th>
+              <th>Total</th>
+              <th>Cliente</th>
+              <th>Nota</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-ventas"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Registro de gastos">
+      <h2>Gastos</h2>
+      <form id="form-gasto" class="grid-3">
+        <input type="text" id="gasto-concepto" placeholder="Concepto (cartulina, impresión...)" required />
+        <input type="number" id="gasto-monto" min="0" step="0.01" placeholder="Monto" required />
+        <input type="date" id="gasto-fecha" required />
+        <button type="submit" class="full">Agregar gasto</button>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Concepto</th>
+              <th>Monto</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-gastos"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Tareas pendientes">
+      <h2>Tareas y pendientes</h2>
+      <form id="form-tarea" class="grid-2">
+        <input type="text" id="tarea-texto" placeholder="Ej. imprimir etiquetas de precios" required />
+        <input type="date" id="tarea-fecha" required />
+        <button type="submit" class="full">Agregar tarea</button>
+      </form>
+      <ul id="lista-tareas" class="todo-list"></ul>
+    </section>
+
+    <section class="card actions" aria-label="Acciones generales">
+      <h2>Acciones</h2>
+      <div class="btn-row">
+        <button id="btn-exportar-json" type="button">Exportar respaldo JSON</button>
+        <button id="btn-exportar-csv" type="button">Exportar ventas CSV</button>
+        <button id="btn-limpiar" type="button" class="danger">Reiniciar todo</button>
+      </div>
+      <p class="muted">Tip: se guarda automáticamente en tu navegador (localStorage).</p>
+    </section>
+  </main>
 
   <script src="script.js"></script>
 </body>
